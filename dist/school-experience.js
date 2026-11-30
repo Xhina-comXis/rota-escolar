@@ -20,4 +20,4 @@ async function experienceSchoolAction(button){const id=button.dataset.route;swit
 
 window.addEventListener('online',()=>expFlushQueue().catch(e=>toast(e.message)));
 const originalExperienceLoadSchool=loadSchool;loadSchool=async function(){await originalExperienceLoadSchool();if(novaAuth.stage==='ready'&&expQueue().length)await expFlushQueue()};
-bootNova();
+
