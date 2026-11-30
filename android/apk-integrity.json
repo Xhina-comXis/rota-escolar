@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0-piloto",
+  "versionCode": 1,
+  "applicationId": "br.com.novaalianca.transportes",
+  "minSdk": 26,
+  "targetSdk": 35,
+  "sha256": "3c48332c17eb08010f365dfd3fc1fdb59ebd22b6989666ad520b526db6d09801",
+  "certificateSha256": "eb5eddb353c2143d0e0911ada049269cf705d14341163ad16c6c2d297561fbc1",
+  "testedOnPhysicalDevice": false
+}

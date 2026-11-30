@@ -38,6 +38,19 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/nova-alianca.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Nova-Alianca-1.0.0.apk\""
+        }
+      ]
     }
   ],
   "crons": [

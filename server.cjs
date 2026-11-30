@@ -16,7 +16,7 @@ function json(res,status,value){res.writeHead(status,{'Content-Type':'applicatio
 async function readInput(req){const parts=[];let size=0;for await(const part of req){size+=part.length;if(size>10*1024*1024){const e=Error('Arquivo excede 10 MB.');e.status=413;throw e}parts.push(part)}try{return JSON.parse(Buffer.concat(parts).toString('utf8'))}catch{throw Error('Dados inválidos.')}}
 accounts=createPeopleRoutes({directory:directory,store,broadcast,json,readInput});
 const backups=createBackupRoutes({directory,accounts,json,readInput});
-const attendance=createAttendanceRoutes({directory,accounts,json,readInput});
+const attendance=createAttendanceRoutes({directory,accounts,json,readInput,store,broadcast});
 const server=http.createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');

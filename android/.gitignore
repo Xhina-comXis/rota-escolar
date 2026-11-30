@@ -1,0 +1,7 @@
+.gradle/
+**/build/
+local.properties
+signing.properties
+*.keystore
+*.jks
+app/src/main/assets/www/
