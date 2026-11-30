@@ -3,7 +3,7 @@ const isDriver=u=>/motorista/i.test(u.title||'');
 function installLegs({db,directory,access,manager,stamp,today,atomic,audit,fail,text}){
  db.exec('CREATE TABLE IF NOT EXISTS driver_legs(id TEXT PRIMARY KEY,actor_id TEXT NOT NULL,request_id TEXT NOT NULL,route_id TEXT NOT NULL,body TEXT NOT NULL,UNIQUE(actor_id,request_id))');
  const all=()=>db.prepare('SELECT * FROM driver_legs ORDER BY rowid DESC').all().map(r=>JSON.parse(r.body));
- const fleet=()=>JSON.parse(fs.readFileSync(path.join(directory,'fleet.json'),'utf8')).vehicles;
+ const fleet=()=>JSON.parse(fs.readFileSync(path.join(directory,'fleet.json'),'utf8')).data.vehicles;
  function visible(user){return all().filter(l=>manager(user)||l.actorId===user.id)}
  function save(input,user){return atomic(()=>{
   if(input.action==='finish'){

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{createAttendanceStore}=require('../attendance.cjs');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nova-legs-')),admin={id:'admin',role:'admin',name:'Admin'},driver={id:'driver',role:'employee',title:'Motorista',name:'Motorista fictício'},other={id:'other',role:'employee',name:'Outro'},people={getUser:id=>({id,active:true}),listUsers:()=>[admin,driver,other]};let now=new Date('2026-11-30T10:00:00Z'),s=createAttendanceStore(dir,{people,now:()=>now});
 try{
-fs.writeFileSync(path.join(dir,'fleet.json'),JSON.stringify({vehicles:[{id:'car',plate:'ABC1D23',km:100}]}));
+fs.writeFileSync(path.join(dir,'fleet.json'),JSON.stringify({revision:1,data:{vehicles:[{id:'car',plate:'ABC1D23',km:100}]}}));
 const route=s.saveRoute({line:'Linha',school:'Escola',time:'07:00',direction:'Ida',students:[],weekdays:[1],assignees:['driver']},admin);
 const input={action:'start',requestId:'teste-identificador-001',routeId:route.id,vehicleId:'car',km:110,origin:'Garagem',destination:'Escola'};
 assert.throws(()=>s.legs.save(input,other),e=>e.status===403);assert.throws(()=>s.start(route.id,driver),e=>e.status===403);
