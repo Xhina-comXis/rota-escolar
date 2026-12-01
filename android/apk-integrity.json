@@ -1,10 +1,20 @@
 {
-  "version": "1.0.0-piloto",
-  "versionCode": 1,
-  "applicationId": "br.com.novaalianca.transportes",
+  "versionCode": 2,
+  "versionName": "1.1.0-nativo",
+  "package": "br.com.novaalianca.transportes",
   "minSdk": 26,
-  "targetSdk": 35,
-  "sha256": "3c48332c17eb08010f365dfd3fc1fdb59ebd22b6989666ad520b526db6d09801",
+  "targetSdk": 36,
   "certificateSha256": "eb5eddb353c2143d0e0911ada049269cf705d14341163ad16c6c2d297561fbc1",
-  "testedOnPhysicalDevice": false
+  "artifacts": {
+    "nova-alianca.apk": {
+      "bytes": 40812,
+      "sha256": "f94ee790c98e17342524f903f1cd3216fc9e4bb65e42a60b236bb738f7d1daa4",
+      "gitBlob": "0f7cdd90463e1c8a04cc78390ab9ab65e464a104"
+    },
+    "nova-alianca.aab": {
+      "bytes": 40701,
+      "sha256": "49c4dff2709096aa694886703eb6eeee5c4fe54f7548bff94e637dd5222a7309",
+      "gitBlob": "563ea440118709cbd3396980cfb163b4387c52b3"
+    }
+  }
 }
