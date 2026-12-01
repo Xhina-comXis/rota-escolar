@@ -1,0 +1,12 @@
+<resources>
+ <style name="Theme.NovaAlianca" parent="android:style/Theme.Material.Light.NoActionBar">
+  <item name="android:fontFamily">sans</item>
+  <item name="android:colorAccent">#15384b</item>
+  <item name="android:colorControlNormal">#607583</item>
+  <item name="android:colorControlActivated">#15384b</item>
+  <item name="android:windowLightStatusBar">false</item>
+  <item name="android:windowBackground">#f3f6f8</item>
+  <item name="android:statusBarColor">#15384b</item>
+  <item name="android:navigationBarColor">#15384b</item>
+ </style>
+</resources>

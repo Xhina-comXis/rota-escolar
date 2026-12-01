@@ -1,6 +1,6 @@
-# Nova Aliança — Android nativo 1.1
+# Nova Aliança — Android nativo 1.1.1
 
-Java, widgets Android e armazenamento local. Não utiliza WebView, HTML, bridge JavaScript, navegador embutido ou bibliotecas nativas .so. Pacote br.com.novaalianca.transportes, minSdk 26, compile/target 36, versionCode 2. O APK atualiza o piloto anterior com a mesma assinatura.
+Java, widgets Android e armazenamento local. Não utiliza WebView, HTML, bridge JavaScript, navegador embutido ou bibliotecas nativas .so. Pacote br.com.novaalianca.transportes, minSdk 26, compile/target 36, versionCode 3. O APK atualiza o piloto anterior com a mesma assinatura.
 
 ## Funções e acesso
 
@@ -18,7 +18,7 @@ SyncJob usa JobScheduler com conexão disponível e retry. Economia de bateria p
 
 ## Ponto e rede
 
-Ponto nunca é colocado na fila offline. Requer internet e validação de rede pelo servidor; exceções individuais continuam válidas. Android confere SSID NOVAALIANCA, NOVAALIANCA_5G ou starlink. Localização/dispositivos próximos são solicitados apenas para identificar Wi-Fi, sem coleta GPS. Nomes iguais não substituem verificação do servidor. O site cadastra o IP observado por conexão, com NOVA 2.4/5 GHz juntas e Starlink separada. IP dinâmico/compartilhado é limitação desse controle interno. Marcação sem resposta mantém requestId para reenvio sem duplicar.
+Ponto nunca é colocado na fila offline. Requer internet e validação de rede pelo servidor; exceções individuais continuam válidas. A partir de 1.1.1, o Android usa a autorização de rede retornada pelo servidor e revalidada no POST; não solicita localização nem lê SSID. Isso evita o bloqueio redundante por permissões/nome oculto no Android mesmo quando a conexão já foi reconhecida. Rede externa continua bloqueada no servidor. O site cadastra o IP observado por conexão, com NOVA 2.4/5 GHz juntas e Starlink separada. IP dinâmico/compartilhado é limitação desse controle interno. Marcação sem resposta mantém requestId para reenvio sem duplicar.
 
 ## Build
 
@@ -28,6 +28,6 @@ Nesta estação, javac 17 gera as classes e depois falha ao fechar o ZIP de andr
 
 ## Evidências e limites
 
-node tests/run.cjs verifica backend, permissões, revogação, rede, reenvio, conflitos e cliente web. tests/native contém harness JVM executando NativeStore real com Context/SecureQueue de teste e org.json (20240303); os doubles usam disco sem criptografia somente no teste. As nove verificações cobrem reabertura local, persistência operacional, km, refresh com pendências, logout/login e migração. Compile essas três classes de teste e NativeStore.java com org.json no classpath e execute br.com.novaalianca.transportes.NativeStoreTest. Os doubles jamais entram no APK.
+node tests/run.cjs verifica backend, permissões, revogação, rede, reenvio, conflitos e cliente web. tests/native contém harness JVM executando NativeStore real com Context/SecureQueue de teste e org.json (20240303); os doubles usam disco sem criptografia somente no teste. As nove verificações cobrem reabertura local, persistência operacional, km, refresh com pendências, logout/login e migração. Compile essas três classes de teste e NativeStore.java com org.json no classpath e execute br.com.novaalianca.transportes.NativeStoreTest. Os doubles jamais entram no APK. NativePointPolicyTest cobre rede reconhecida sem SSID, offline, rede externa, exceção e recusa do servidor; native-point-http.cjs cobre as três redes, quatro marcações, reenvio, CSRF e rede forjada.
 
-Esses testes não executam widgets, Keystore ou JobScheduler de um Android físico. Antes de distribuir, testar com conta fictícia em aparelhos reais: login e troca temporária; fechar/reabrir em modo avião; saída/chegada/chamada/abastecimento offline; retorno da conexão; conferência administrativa; permissões e ponto nas três redes; exceção remota; atualização sobre piloto; telas pequenas, tablet, rotação, teclado, fonte ampliada e TalkBack. Ainda não há versão iOS. Ver PREPARACAO-LOJAS.md.
+Esses testes não executam widgets, Keystore ou JobScheduler de um Android físico. Antes de distribuir, testar com conta fictícia em aparelhos reais: login e troca temporária; fechar/reabrir em modo avião; saída/chegada/chamada/abastecimento offline; retorno da conexão; conferência administrativa; ponto nas três redes; exceção remota; atualização sobre piloto; telas pequenas, tablet, rotação, teclado, fonte ampliada e TalkBack. Ainda não há versão iOS. Ver PREPARACAO-LOJAS.md.

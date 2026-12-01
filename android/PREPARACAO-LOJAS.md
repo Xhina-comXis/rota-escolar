@@ -5,12 +5,12 @@ Não é declaração de aprovação. A distribuição atual é um piloto Android
 | Item | Situação |
 |---|---|
 | Funções próprias do aplicativo | Implementadas telas Android, dados locais e sincronização; sem WebView. Administração completa permanece no site nesta versão. |
-| Android API alvo | 36, versionCode 2; APK e AAB assinados. AGP 8.9.2. |
+| Android API alvo | 36, versionCode 3; APK e AAB assinados. AGP 8.9.2. |
 | Páginas de memória de 16 KB | Sem bibliotecas .so; código Java não depende de tamanho fixo de página. Validar em dispositivo/emulador 16 KB antes da submissão. |
 | Transporte seguro | HTTPS obrigatório, sem cleartext, redirects de API desativados, sem bypass de certificado. |
 | Credenciais locais | Token criptografado com Keystore, senha não armazenada, backup local desativado, sessão revogável. |
 | Autorizações | Verificadas no servidor; acesso por conta e rota. Offline não recebe revogação até reconectar. |
-| Permissões | Internet, rede, Wi-Fi, localização/dispositivos próximos para SSID e agendamento após boot. Explicação contextual antes da solicitação; sem coleta de GPS. |
+| Permissões | Somente internet, estado da conexão e agendamento após boot. Localização, dispositivos próximos e leitura de Wi-Fi removidos em 1.1.1. Sem coleta de GPS. |
 | Privacidade e suporte | Página pública /privacidade.html, acesso nativo ao resumo e link; contato novaaliancamogi@gmail.com. |
 | Retenção e direitos | Canal de revisão/exclusão incluído. Empresa ainda deve formalizar prazos por categoria e procedimento de atendimento antes de submissão. |
 | Exclusão de conta | Não há criação pública de conta no app. Contas são provisionadas pela empresa. Se criação de conta for adicionada ao app, implementar os fluxos de exclusão exigidos antes de publicar essa alteração. |
