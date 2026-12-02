@@ -4,9 +4,9 @@
   <item name="android:colorAccent">#15384b</item>
   <item name="android:colorControlNormal">#607583</item>
   <item name="android:colorControlActivated">#15384b</item>
-  <item name="android:windowLightStatusBar">false</item>
-  <item name="android:windowBackground">#f3f6f8</item>
-  <item name="android:statusBarColor">#15384b</item>
-  <item name="android:navigationBarColor">#15384b</item>
+  <item name="android:windowLightStatusBar">true</item>
+  <item name="android:windowBackground">#f5f7f8</item>
+  <item name="android:statusBarColor">#fffefa</item>
+  <item name="android:navigationBarColor">#ffffff</item>
  </style>
 </resources>

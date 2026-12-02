@@ -12,6 +12,7 @@ public class NativeStoreTest {
  a=NativeStore.event(c,user,"fuel-add",route,"leg",new JSONObject().put("vehicleId",car).put("km",140).put("liters",20).put("total",100).put("full",true));
  check(NativeStore.active(c).getJSONArray("events").length()==3,"Chegada e abastecimento sobrevivem à releitura");
  NativeStore.refresh(c,user,data);check(NativeStore.active(c).getJSONArray("events").length()==3,"Atualização do servidor não descarta pendências");
+ login.put("_rememberAccess",false);NativeStore.install(c,login,data,"test-cookie-session");check(NativeStore.active(c)!=null,"Sem manter login funciona durante a sessão atual");NativeStore.mutate(c,user,r->r.put("interactiveProcess","previous-process"));check(NativeStore.active(c)==null,"Sem manter login não abre a conta em outro processo");login.put("_rememberAccess",true);NativeStore.install(c,login,data,"test-cookie-restored");
  NativeStore.logout(c,user);check(NativeStore.active(c)==null,"Sair remove conta ativa sem apagar fila");
  NativeStore.install(c,login,data,"test-cookie-2");check(NativeStore.active(c).getJSONArray("events").length()==3,"Novo login recupera pendências da mesma conta");
  NativeStore.mutate(c,user,r->r.remove("nativeState"));NativeStore.install(c,login,data,"test-cookie-3");boolean refused=false;try{NativeStore.event(c,user,"leg-start",route,"other",new JSONObject());}catch(Exception expected){refused=true;}check(refused,"Migração conserva fila antiga e bloqueia duplicação até sincronizar");

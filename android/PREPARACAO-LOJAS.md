@@ -1,11 +1,11 @@
-# Preparação para lojas — situação em 01/12/2026
+# Preparação para lojas — situação em 02/12/2026
 
 Não é declaração de aprovação. A distribuição atual é um piloto Android assinado; publicação futura depende dos testes, formulários e análise de cada loja.
 
 | Item | Situação |
 |---|---|
 | Funções próprias do aplicativo | Implementadas telas Android, dados locais e sincronização; sem WebView. Administração completa permanece no site nesta versão. |
-| Android API alvo | 36, versionCode 3; APK e AAB assinados. AGP 8.9.2. |
+| Android API alvo | 36, versionCode 4; APK e AAB assinados. AGP 8.9.2. |
 | Páginas de memória de 16 KB | Sem bibliotecas .so; código Java não depende de tamanho fixo de página. Validar em dispositivo/emulador 16 KB antes da submissão. |
 | Transporte seguro | HTTPS obrigatório, sem cleartext, redirects de API desativados, sem bypass de certificado. |
 | Credenciais locais | Token criptografado com Keystore, senha não armazenada, backup local desativado, sessão revogável. |
@@ -40,3 +40,5 @@ Servidor atual continua na Vercel e código no GitHub. VPS não é pré-requisit
 - Exclusão Apple: https://developer.apple.com/news/?id=12m75xbj
 
 As exigências mudam. Rever as regras vigentes e os formulários da conta antes da submissão.
+
+Interface: a partir de 1.2.0, o site móvel é a referência única. A comparação foi feita no navegador com dados fictícios; a equivalência completa do APK depende de verificação visual em Android. Consulte ../design/mobile-parity.md para o que foi implementado e o que permanece pendente.
