@@ -1,20 +1,20 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.0-nativo",
+  "versionCode": 5,
+  "versionName": "1.3.0-offline",
   "package": "br.com.novaalianca.transportes",
   "minSdk": 26,
   "targetSdk": 36,
   "certificateSha256": "eb5eddb353c2143d0e0911ada049269cf705d14341163ad16c6c2d297561fbc1",
   "artifacts": {
     "nova-alianca.apk": {
-      "bytes": 56848,
-      "sha256": "de403cf3f330ea1e3d5d229d9d00a22985ce5950bcbde838586fb8c2d9c182f9",
-      "gitBlob": "d830a5295288756ce49d862340b33682caad401d"
+      "bytes": 202852,
+      "sha256": "d939fb2e1b882661e5d2a1d1ccb1ae5e7ec0cbff5daf0466d66c897f114670e6",
+      "gitBlob": "1548d63aa7e54362acab9af48a2b0120ee36947d"
     },
     "nova-alianca.aab": {
-      "bytes": 56779,
-      "sha256": "2a5a07c7e1e5f1ad099a974ad3c6ca1ed071b4836930debddbfb7f5cfca6d2ee",
-      "gitBlob": "31753705f3c596d8d2bcdca0e2a11b198286af74"
+      "bytes": 202035,
+      "sha256": "ba6d4e6786ac70d3187cbff84965823fed99ca9002f9727ccd05c1e2ba9f6802",
+      "gitBlob": "cc4a415bbaff67b27caf7f2baaf7acc618c4ab37"
     }
   }
 }

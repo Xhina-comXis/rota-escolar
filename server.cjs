@@ -1,7 +1,7 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {ecoSportUsbVehicle,readUsbPosition}=require('./j16-usb.cjs');
 const {fleetTracking}=require('./tracking.cjs');
-const {createStore}=require('./fleet-store.cjs');
+const {createStore,mutationSignature}=require('./fleet-store.cjs');
 const {createFipeService}=require('./fipe-service.cjs');
 const {createPeopleRoutes}=require('./people-routes.cjs');
 const {createAttendanceRoutes}=require('./attendance.cjs');
@@ -60,7 +60,7 @@ const server=http.createServer(async(req,res)=>{
    if((url.pathname==='/api/fleet'&&req.method==='PUT')||(url.pathname==='/api/migrate'&&req.method==='POST')){
     const parts=[];let size=0;for await(const part of req){size+=part.length;if(size>10*1024*1024){json(res,413,{error:'Arquivo excede 10 MB.'});return}parts.push(part)}
     let input;try{input=JSON.parse(Buffer.concat(parts).toString('utf8'))}catch{return json(res,400,{error:'Dados inválidos.'})}
-    const actor=accounts.ensureProfile(access.user);if(url.pathname==='/api/fleet'){const profiles=store.read().data.profiles;input.data.profiles=profiles;if(input.base)input.base.profiles=profiles}const snapshot=url.pathname==='/api/migrate'?store.migrate(input):store.save(input,actor.profileId);json(res,200,snapshot);broadcast();return;
+    const mutation=url.pathname==='/api/fleet'&&input.mutationId!==undefined?{id:input.mutationId,actor:access.user.id,hash:mutationSignature(input)}:null;const actor=accounts.ensureProfile(access.user);if(url.pathname==='/api/fleet'){const profiles=store.read().data.profiles;input.data.profiles=profiles;if(input.base)input.base.profiles=profiles}const snapshot=url.pathname==='/api/migrate'?store.migrate(input):store.save(input,actor.profileId,mutation);json(res,200,snapshot);broadcast();return;
    }
    return json(res,404,{error:'Recurso não encontrado.'});
   }

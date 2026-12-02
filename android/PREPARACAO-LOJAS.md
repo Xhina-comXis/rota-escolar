@@ -4,19 +4,19 @@ Não é declaração de aprovação. A distribuição atual é um piloto Android
 
 | Item | Situação |
 |---|---|
-| Funções próprias do aplicativo | Implementadas telas Android, dados locais e sincronização; sem WebView. Administração completa permanece no site nesta versão. |
-| Android API alvo | 36, versionCode 4; APK e AAB assinados. AGP 8.9.2. |
+| Funções próprias do aplicativo | Interface completa compartilhada com o site em WebView com assets locais, armazenamento criptografado e sincronização nativa. Menus respeitam o papel do usuário. |
+| Android API alvo | 36, versionCode 5; APK e AAB assinados. AGP 8.9.2. |
 | Páginas de memória de 16 KB | Sem bibliotecas .so; código Java não depende de tamanho fixo de página. Validar em dispositivo/emulador 16 KB antes da submissão. |
 | Transporte seguro | HTTPS obrigatório, sem cleartext, redirects de API desativados, sem bypass de certificado. |
 | Credenciais locais | Token criptografado com Keystore, senha não armazenada, backup local desativado, sessão revogável. |
 | Autorizações | Verificadas no servidor; acesso por conta e rota. Offline não recebe revogação até reconectar. |
 | Permissões | Somente internet, estado da conexão e agendamento após boot. Localização, dispositivos próximos e leitura de Wi-Fi removidos em 1.1.1. Sem coleta de GPS. |
-| Privacidade e suporte | Página pública /privacidade.html, acesso nativo ao resumo e link; contato novaaliancamogi@gmail.com. |
+| Privacidade e suporte | Página pública /privacidade.html, acesso pela interface compartilhada; contato novaaliancamogi@gmail.com. |
 | Retenção e direitos | Canal de revisão/exclusão incluído. Empresa ainda deve formalizar prazos por categoria e procedimento de atendimento antes de submissão. |
 | Exclusão de conta | Não há criação pública de conta no app. Contas são provisionadas pela empresa. Se criação de conta for adicionada ao app, implementar os fluxos de exclusão exigidos antes de publicar essa alteração. |
 | Formulário Segurança dos Dados | Pendente no Play Console. Declarar dados efetivamente tratados, incluindo equipe, alunos, jornada, trajetos digitados, veículos e identificadores/IP usados pelo serviço. Sem anúncios. Conferir hospedagem/terceiros e política final. |
 | Segurança operacional | Recibos idempotentes; conflitos preservados. Falta concluir teste físico de sincronização em segundo plano e procedimento de conferência de conflitos antes de uso geral. |
-| Qualidade/acessibilidade | Controles nativos, rótulos e tamanhos de toque. Revisão física com TalkBack, fonte ampliada, tablet e teclado ainda pendente; não certificada. |
+| Qualidade/acessibilidade | Mesmos controles, rótulos e áreas de toque do site móvel. Revisão física com TalkBack, fonte ampliada, tablet e teclado ainda pendente; não certificada. |
 | Conta de demonstração para revisão | Pendente, com dados fictícios, sem alunos/funcionários reais, e acesso utilizável pelo avaliador fora da garagem. Não publicar credenciais reais. |
 | Conta de desenvolvedor e assinatura Play | Pendente ativação/verificação, Play App Signing e definição das chaves de upload/distribuição. Guardar a chave existente para atualizar os APKs do piloto. |
 | Cadastro da loja | Pendente nome, descrição, ícones finais, capturas reais, classificação etária, público-alvo e declarações de acesso/privacidade. Não direcionar a crianças só por transportar estudantes. |
@@ -41,4 +41,4 @@ Servidor atual continua na Vercel e código no GitHub. VPS não é pré-requisit
 
 As exigências mudam. Rever as regras vigentes e os formulários da conta antes da submissão.
 
-Interface: a partir de 1.2.0, o site móvel é a referência única. A comparação foi feita no navegador com dados fictícios; a equivalência completa do APK depende de verificação visual em Android. Consulte ../design/mobile-parity.md para o que foi implementado e o que permanece pendente.
+Interface: a partir de 1.3.0, o site móvel é a referência única. A comparação foi feita no navegador com dados fictícios; a equivalência completa do APK depende de verificação visual em Android. Consulte ../design/mobile-parity.md para o que foi implementado e o que permanece pendente.

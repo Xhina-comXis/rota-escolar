@@ -9,7 +9,7 @@ final class NativeApi {
  static final String BASE="https://novaaliancamogi.vercel.app";
  static class Failure extends IOException {final int status;Failure(int s,String message){super(message);status=s;}}
  static class Reply {JSONObject data;String cookie;Reply(JSONObject d,String c){data=d;cookie=c;}}
- static boolean online(Context c){ConnectivityManager cm=(ConnectivityManager)c.getSystemService(Context.CONNECTIVITY_SERVICE);NetworkCapabilities n=cm.getNetworkCapabilities(cm.getActiveNetwork());return n!=null&&n.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);}
+ static boolean online(Context c){ConnectivityManager cm=(ConnectivityManager)c.getSystemService(Context.CONNECTIVITY_SERVICE);NetworkCapabilities n=cm.getNetworkCapabilities(cm.getActiveNetwork());return n!=null&&n.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);}
  static Reply request(JSONObject account,String path,String method,JSONObject body)throws Exception {
   if(!path.startsWith("/api/")||path.contains(".."))throw new IOException("Endereço de serviço inválido.");
   HttpURLConnection c=(HttpURLConnection)new URL(BASE+path).openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(8000);c.setReadTimeout(15000);c.setRequestMethod(method);c.setRequestProperty("Accept","application/json");c.setRequestProperty("Origin",BASE);c.setRequestProperty("User-Agent","NovaAliancaAndroid/1.1");

@@ -1,39 +1,28 @@
-# Nova Aliança — Android nativo 1.2.0
+# Nova Aliança Android 1.3.0 offline
 
-Java, widgets Android e armazenamento local. Não utiliza WebView, HTML, bridge JavaScript, navegador embutido ou bibliotecas nativas .so. Pacote br.com.novaalianca.transportes, minSdk 26, compile/target 36, versionCode 4. O APK atualiza o piloto anterior com a mesma assinatura.
+Pacote br.com.novaalianca.transportes, versionCode 5, minSdk 26 e target/compile 36. A mesma assinatura permite atualizar o piloto sem desinstalar.
 
-## Funções e acesso
+## Interface compartilhada
+O pedido mais recente substitui a recriação com widgets da versão 1.2. O APK inclui os mesmos HTML, CSS, JavaScript e imagens do site, servidos localmente em WebView HTTPS com origem restrita. Todos os renderizadores, formulários e menus são compartilhados, respeitando o papel real do usuário. NativeActivity, NativeUi e NativePointPolicy são fontes legadas excluídas do build. mobile-offline.js adapta dados e persistência, sem substituir navegação ou telas. O navegador comum não usa o adaptador nativo.
 
-Telas nativas de login e troca da senha temporária; rotas e saída/chegada para motorista; chamada para equipe autorizada; abastecimento vinculado ao veículo do percurso; ponto online; consulta administrativa de frota; conta, privacidade e suporte. A administração completa de equipe, cadastros e configurações continua no site. Esta versão não reproduz todos os formulários administrativos do site no Android.
+## Acesso e dados
+O primeiro acesso exige internet. Espere “Conta e dados preparados para uso offline”. Manter login vem marcado e mantém acesso até sair; sem marcar, o acesso interativo dura somente o processo atual. A senha não é guardada. A sessão pode ser revogada pelo servidor; um aparelho offline só recebe revogação ao reconectar.
 
-O primeiro acesso exige internet e prepara o snapshot autorizado. Depois NativeStore.active lê a conta do disco antes de qualquer conexão. Não há vencimento de 30 dias no acesso nativo: sessão e autorização persistentes são revogáveis por logout, troca/redefinição de senha, desativação ou mudança da versão da credencial. A senha não é salva. Limpar dados/desinstalar remove a conta local. Uma revogação remota só pode ser recebida quando o aparelho se reconecta.
+SecureQueue usa AES/GCM, Android Keystore e AtomicFile; HybridStore conserva conta completa, papel, cache autorizado e filas por usuário. Migra os pilotos anteriores preservando pendências. Logout bloqueia reabertura e mantém operações não enviadas. Backup desativado. Cookies e estado temporário de formulários ficam na área privada da WebView. Não limpar dados/desinstalar com pendências.
 
-## Dados e sincronização
+## Offline e sincronização
+Rotas, saída/chegada, chamada e abastecimento usam eventos com IDs estáveis. Alterações de frota usam fila separada, revisão/base e combinação de alterações independentes. O servidor mantém recibos atômicos por usuário para impedir duplicação após resposta perdida. Conflitos permanecem preservados e visíveis, com exportação e nova tentativa; não são descartados silenciosamente. Consultas precisam ter sido preparadas ou abertas online antes.
 
-SecureQueue mantém conta, token, snapshot e operações em sync.enc, AES/GCM com Android Keystore e gravação AtomicFile. Backup do aplicativo está desativado. NativeStore relê e altera o estado sob o mesmo lock do trabalhador, evitando que confirmação concorrente apague novas operações. Filas são separadas por usuário. A migração conserva pendências do piloto anterior e exige sincronizá-las antes de registrar novas operações.
+NativeSync e SyncJob enviam sem depender da tela aberta. Economia de bateria pode adiar o trabalho e force-stop suspende até reabrir. Abrir com internet também reconcilia pendências. Autorizações são revalidadas no servidor. Conta, permissões e ponto exigem confirmação online.
 
-NativeSync envia até 100 operações por lote via HTTPS, com IDs estáveis e recibos idempotentes. Confirmações removem somente seus respectivos IDs. Conflitos ficam preservados e visíveis, sem descarte silencioso. Permissão atual de rota/usuário e versão da credencial são verificadas pelo servidor. NativeApi.BASE centraliza a origem atual na Vercel; mudar de hospedagem exigirá planejar migração dos dados e publicar atualização do endereço, sem reconstruir as telas.
+## Ponto e segurança
+O servidor reconhece as conexões cadastradas NOVAALIANCA/NOVAALIANCA_5G e Starlink, mantendo exceções individuais. Não lê SSID nem coleta GPS. IP dinâmico ou compartilhado é uma limitação desse controle interno. Estar conectado sozinho não autoriza marcação: o POST revalida acesso e rede.
 
-SyncJob usa JobScheduler com conexão disponível e retry. Economia de bateria pode adiar o envio; abrir o app e sincronizar verifica pendências. Force-stop impede trabalhos até reabrir. Não desinstalar ou limpar dados com pendências. Não existe ainda editor nativo de conflitos: a administração precisa conferir a causa antes da distribuição ampla.
+HTTPS obrigatório, navegação e bridge limitadas à origem da empresa, arquivos locais sem acesso arbitrário, mixed content e depuração de release desativados. Links externos abrem no navegador do sistema. Sem bypass de certificados. Exportação e seleção de arquivos usam seletores do Android.
 
-## Ponto e rede
+## Build e verificação
+JDK 17, Gradle 8.13, AGP 8.9.2, SDK 36 e Build Tools 35.0.0. Configure local.properties e signing.properties privados. Execute assembleRelease bundleRelease dentro de android. copyWeb sincroniza arquivos públicos de dist para assets/www; APK/AAB não são copiados aos assets. Não edite dist depois do build sem reconstruir.
 
-Ponto nunca é colocado na fila offline. Requer internet e validação de rede pelo servidor; exceções individuais continuam válidas. A partir de 1.1.1, o Android usa a autorização de rede retornada pelo servidor e revalidada no POST; não solicita localização nem lê SSID. Isso evita o bloqueio redundante por permissões/nome oculto no Android mesmo quando a conexão já foi reconhecida. Rede externa continua bloqueada no servidor. O site cadastra o IP observado por conexão, com NOVA 2.4/5 GHz juntas e Starlink separada. IP dinâmico/compartilhado é limitação desse controle interno. Marcação sem resposta mantém requestId para reenvio sem duplicar.
+Nesta estação javac gera classes e falha ao fechar android.jar com AccessDeniedException. A montagem reutiliza somente classes recém-compiladas e verificadas, excluindo JavaCompile na etapa Gradle. Não fazer isso sem recompilar alterações. apk-integrity.json registra certificado e hashes.
 
-## Build
-
-JDK 17, Gradle 8.13, AGP 8.9.2, SDK Platform 36 e Build Tools 35.0.0. Configure local.properties (sdk.dir) e signing.properties (storeFile, storePassword, keyAlias, keyPassword), ambos privados e ignorados pelo Git. Execute gradle assembleRelease bundleRelease dentro de android/. Fontes web não entram nos assets. APK instala diretamente; AAB é destinado à futura submissão no Play Console. Não publique chave ou senha de assinatura. Preserve backup privado da chave para futuras atualizações.
-
-Nesta estação, javac 17 gera as classes e depois falha ao fechar o ZIP de android.jar (AccessDeniedException do Windows). A montagem local reutilizou as classes recém-compiladas, excluindo JavaCompile na segunda etapa. APK foi verificado pelo apksigner. Não use essa exclusão sem recompilar os fontes alterados. Veja apk-integrity.json para hashes e certificado.
-
-## Evidências e limites
-
-node tests/run.cjs verifica backend, permissões, revogação, rede, reenvio, conflitos e cliente web. tests/native contém harness JVM executando NativeStore real com Context/SecureQueue de teste e org.json (20240303); os doubles usam disco sem criptografia somente no teste. As onze verificações cobrem reabertura local, persistência operacional, km, refresh com pendências, logout/login e migração. Compile essas três classes de teste e NativeStore.java com org.json no classpath e execute br.com.novaalianca.transportes.NativeStoreTest. Os doubles jamais entram no APK. NativePointPolicyTest cobre rede reconhecida sem SSID, offline, rede externa, exceção e recusa do servidor; native-point-http.cjs cobre as três redes, quatro marcações, reenvio, CSRF e rede forjada.
-
-Esses testes não executam widgets, Keystore ou JobScheduler de um Android físico. Antes de distribuir, testar com conta fictícia em aparelhos reais: login e troca temporária; fechar/reabrir em modo avião; saída/chegada/chamada/abastecimento offline; retorno da conexão; conferência administrativa; ponto nas três redes; exceção remota; atualização sobre piloto; telas pequenas, tablet, rotação, teclado, fonte ampliada e TalkBack. Ainda não há versão iOS. Ver PREPARACAO-LOJAS.md.
-
-## Interface 1.2.0
-
-A referência visual é o site móvel, não um segundo sistema de design. Cabeçalho claro com perfil, navegação por papel, login, Hoje, ponto (relógio, marcações em duas colunas e histórico), chamada e consulta de frota foram reestruturados a partir dos estilos e screenshots reais em 390×844. A API somente leitura /api/mobile/presentation reutiliza dist/rules.js, com a mesma autorização administrativa da frota. Não altera o cadastro nem expõe frota ao funcionário. A conferência do APK em aparelho real continua pendente; compilação e testes não demonstram igualdade pixel a pixel. Módulos administrativos completos ainda permanecem no site e não devem ser anunciados como migrados.
-
-Manter login é marcado por padrão no Android e mantém acesso até sair. Sem marcar, o acesso interativo vale somente no processo atual; operações pendentes continuam preservadas por usuário. A UI explica a duração própria do Android em vez de prometer os 30 dias usados no navegador.
+node tests/run.cjs cobre cliente, servidor, autorizações, offline, recibos e os assets finais byte a byte em APK/AAB. tests/native executa persistência e migração reais com Context/SecureQueue de teste; os doubles não entram no APK. Teste visual no navegador a 390×844 verificou menus administrativos, frota, equipe, reabertura offline, chamada e sincronização conferida no site comum. Não substitui teste em Android físico de Keystore, WebView, teclado, acessibilidade, atualização e segundo plano. Não foi produzido iOS. Consulte PREPARACAO-LOJAS.md.
