@@ -29,3 +29,5 @@ node tests/run.cjs cobre cliente, servidor, autorizações, offline, recibos e o
 
 ## Rotas e equipe — 1.4.0
 versionCode 6. Rota principal com vínculos independentes de veículo, motorista e monitora; horários de chamada referenciam a rota e preservam seus snapshots. Dados reais e credenciais ficam somente no banco privado, fora dos fontes e assets. O ponto pode ser desativado por configuração sem remover registros. As cinco contas da implantação piloto foram solicitadas sem troca obrigatória durante testes; o fluxo normal de redefinição exige troca posteriormente.
+
+1.4.1 (versionCode 7): consulta histórica de uso movida para Frota e detalhes do veículo, disponível a administradores e gestores. API /api/fleet/usage exige a mesma autorização da Frota; funcionários mantêm somente seus registros operacionais.
