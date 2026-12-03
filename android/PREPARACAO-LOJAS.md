@@ -1,11 +1,11 @@
-# Preparação para lojas — situação em 02/12/2026
+# Preparação para lojas — situação em 03/12/2026
 
 Não é declaração de aprovação. A distribuição atual é um piloto Android assinado; publicação futura depende dos testes, formulários e análise de cada loja.
 
 | Item | Situação |
 |---|---|
 | Funções próprias do aplicativo | Interface completa compartilhada com o site em WebView com assets locais, armazenamento criptografado e sincronização nativa. Menus respeitam o papel do usuário. |
-| Android API alvo | 36, versionCode 5; APK e AAB assinados. AGP 8.9.2. |
+| Android API alvo | 36, versionCode 6; APK e AAB assinados. AGP 8.9.2. |
 | Páginas de memória de 16 KB | Sem bibliotecas .so; código Java não depende de tamanho fixo de página. Validar em dispositivo/emulador 16 KB antes da submissão. |
 | Transporte seguro | HTTPS obrigatório, sem cleartext, redirects de API desativados, sem bypass de certificado. |
 | Credenciais locais | Token criptografado com Keystore, senha não armazenada, backup local desativado, sessão revogável. |

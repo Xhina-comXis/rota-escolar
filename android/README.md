@@ -1,6 +1,6 @@
-# Nova Aliança Android 1.3.0 offline
+# Nova Aliança Android 1.4.0 rotas
 
-Pacote br.com.novaalianca.transportes, versionCode 5, minSdk 26 e target/compile 36. A mesma assinatura permite atualizar o piloto sem desinstalar.
+Pacote br.com.novaalianca.transportes, versionCode 6, minSdk 26 e target/compile 36. A mesma assinatura permite atualizar o piloto sem desinstalar.
 
 ## Interface compartilhada
 O pedido mais recente substitui a recriação com widgets da versão 1.2. O APK inclui os mesmos HTML, CSS, JavaScript e imagens do site, servidos localmente em WebView HTTPS com origem restrita. Todos os renderizadores, formulários e menus são compartilhados, respeitando o papel real do usuário. NativeActivity, NativeUi e NativePointPolicy são fontes legadas excluídas do build. mobile-offline.js adapta dados e persistência, sem substituir navegação ou telas. O navegador comum não usa o adaptador nativo.
@@ -26,3 +26,6 @@ JDK 17, Gradle 8.13, AGP 8.9.2, SDK 36 e Build Tools 35.0.0. Configure local.pro
 Nesta estação javac gera classes e falha ao fechar android.jar com AccessDeniedException. A montagem reutiliza somente classes recém-compiladas e verificadas, excluindo JavaCompile na etapa Gradle. Não fazer isso sem recompilar alterações. apk-integrity.json registra certificado e hashes.
 
 node tests/run.cjs cobre cliente, servidor, autorizações, offline, recibos e os assets finais byte a byte em APK/AAB. tests/native executa persistência e migração reais com Context/SecureQueue de teste; os doubles não entram no APK. Teste visual no navegador a 390×844 verificou menus administrativos, frota, equipe, reabertura offline, chamada e sincronização conferida no site comum. Não substitui teste em Android físico de Keystore, WebView, teclado, acessibilidade, atualização e segundo plano. Não foi produzido iOS. Consulte PREPARACAO-LOJAS.md.
+
+## Rotas e equipe — 1.4.0
+versionCode 6. Rota principal com vínculos independentes de veículo, motorista e monitora; horários de chamada referenciam a rota e preservam seus snapshots. Dados reais e credenciais ficam somente no banco privado, fora dos fontes e assets. O ponto pode ser desativado por configuração sem remover registros. As cinco contas da implantação piloto foram solicitadas sem troca obrigatória durante testes; o fluxo normal de redefinição exige troca posteriormente.
