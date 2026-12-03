@@ -5,7 +5,7 @@ Não é declaração de aprovação. A distribuição atual é um piloto Android
 | Item | Situação |
 |---|---|
 | Funções próprias do aplicativo | Interface completa compartilhada com o site em WebView com assets locais, armazenamento criptografado e sincronização nativa. Menus respeitam o papel do usuário. |
-| Android API alvo | 36, versionCode 6; APK e AAB assinados. AGP 8.9.2. |
+| Android API alvo | 36, versionCode 8; APK e AAB assinados. AGP 8.9.2. |
 | Páginas de memória de 16 KB | Sem bibliotecas .so; código Java não depende de tamanho fixo de página. Validar em dispositivo/emulador 16 KB antes da submissão. |
 | Transporte seguro | HTTPS obrigatório, sem cleartext, redirects de API desativados, sem bypass de certificado. |
 | Credenciais locais | Token criptografado com Keystore, senha não armazenada, backup local desativado, sessão revogável. |
@@ -42,3 +42,5 @@ Servidor atual continua na Vercel e código no GitHub. VPS não é pré-requisit
 As exigências mudam. Rever as regras vigentes e os formulários da conta antes da submissão.
 
 Interface: a partir de 1.3.0, o site móvel é a referência única. A comparação foi feita no navegador com dados fictícios; a equivalência completa do APK depende de verificação visual em Android. Consulte ../design/mobile-parity.md para o que foi implementado e o que permanece pendente.
+
+Atualizações 1.5.0: somente recursos web assinados, originados do serviço da empresa e verificados no armazenamento privado. Nenhum dex/JAR/so é baixado. A conformidade dos recursos e funcionalidades remotas com as políticas continua obrigatória; esta implementação não garante aprovação.

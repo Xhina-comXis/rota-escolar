@@ -4,3 +4,13 @@ data/
 .env*
 *.sqlite*
 *.log
+
+android/.gradle/
+android/**/build/
+android/local.properties
+android/signing.properties
+android/app/src/main/assets/www/
+tests/native/build/
+*.p12
+*.jks
+*private.pem
