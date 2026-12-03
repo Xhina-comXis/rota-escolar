@@ -8,7 +8,7 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 60,
-      "includeFiles": "{*.cjs,dist/rules.js,dist/vehicle-registration.js}"
+      "includeFiles": "{*.cjs,dist/rules.js,dist/vehicle-registration.js,dist/mobile-release.json,dist/mobile-update.gz}"
     }
   },
   "rewrites": [

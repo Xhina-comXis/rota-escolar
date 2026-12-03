@@ -1,0 +1,4 @@
+const fs=require('node:fs'),path=require('node:path');
+// Public release information only. No database/session access is needed to check updates.
+function serveAppRelease(req,res,url){const name=url.pathname==='/api/app/release'?'mobile-release.json':url.pathname==='/api/app/bundle'?'mobile-update.gz':null;if(!name)return false;if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{'Allow':'GET, HEAD','Cache-Control':'no-store'});res.end();return true}const data=fs.readFileSync(path.join(__dirname,'dist',name));res.writeHead(200,{'Content-Type':name.endsWith('.json')?'application/json; charset=utf-8':'application/octet-stream','Content-Length':String(data.length),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);return true}
+module.exports={serveAppRelease};

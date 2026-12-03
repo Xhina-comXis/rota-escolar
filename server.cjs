@@ -22,6 +22,7 @@ const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname.startsWith('/api/')){
    if(req.headers.origin&&req.headers.origin!==`${process.env.VERCEL?'https':'http'}://${req.headers.host}`)return json(res,403,{error:'Origem não autorizada.'});
+   if(require('./app-release.cjs').serveAppRelease(req,res,url))return;
    if(await accounts.handle(req,res,url))return;
    if(await attendance.handle(req,res,url))return;
    if(await backups.handle(req,res,url))return;
